@@ -23,14 +23,32 @@ export default function App() {
           <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/reset-password/:token" element={<ResetPassword />} />
 
-          {/* Main Layout */}
+          {/* Protected Main Routes */}
           <Route element={<Layout />}>
-            {/* Public Browsing Routes */}
-            <Route path="/" element={<Home />} />
-            <Route path="/country/:code" element={<CountryNews />} />
-            <Route path="/search" element={<SearchResults />} />
-
-            {/* Protected User Routes */}
+            <Route
+              path="/"
+              element={
+                <ProtectedRoute>
+                  <Home />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/country/:code"
+              element={
+                <ProtectedRoute>
+                  <CountryNews />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/search"
+              element={
+                <ProtectedRoute>
+                  <SearchResults />
+                </ProtectedRoute>
+              }
+            />
             <Route
               path="/bookmarks"
               element={
@@ -39,6 +57,7 @@ export default function App() {
                 </ProtectedRoute>
               }
             />
+
           </Route>
         </Routes>
       </BrowserRouter>
